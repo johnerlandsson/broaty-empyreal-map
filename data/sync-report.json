@@ -1,15 +1,35 @@
 {
-  "commit": "ef33416",
+  "commit": "b0d90bb",
   "newPlaces": [],
   "removedPlaces": [],
   "noBuilder": [],
   "rooms": {
-    "added": [],
+    "added": [
+      {
+        "place": "dolcoath",
+        "id": "dolcoath.alloying-classroom"
+      },
+      {
+        "place": "dolcoath",
+        "id": "dolcoath.guild-hall"
+      },
+      {
+        "place": "dolcoath",
+        "id": "dolcoath.refining-classroom"
+      }
+    ],
     "removed": [],
     "renamed": []
   },
   "exits": {
-    "added": [],
+    "added": [
+      {
+        "place": "dolcoath",
+        "room": "dolcoath.blast-hall",
+        "dir": "west",
+        "to": "dolcoath.guild-hall"
+      }
+    ],
     "removed": []
   },
   "unplaced": [],
@@ -17,13 +37,7 @@
   "droppedFlags": [],
   "unknownFields": [
     {
-      "name": "desk",
-      "places": [
-        "dolcoath"
-      ]
-    },
-    {
-      "name": "trades",
+      "name": "classroom",
       "places": [
         "dolcoath"
       ]
@@ -59,6 +73,7 @@
     "car.load",
     "car.perStop",
     "car.stops.*.press",
+    "classroom",
     "counter",
     "cover",
     "desk",
