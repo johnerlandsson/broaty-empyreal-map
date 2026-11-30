@@ -91,11 +91,11 @@ describe("chutes on T.I.S.S.'s rings", () => {
   it("puts a room's under its bin, or in the bin's place", () => {
     const plans = [rim, mid, inner];
     const planOf = (id) => plans.find((p) => box(p, id));
-    for (const id of ["tiss.refinery", "tiss.fabricator"]) {
+    for (const id of ["tiss.fabricator"]) {
       const p = planOf(id), b = box(p, id);
       expect(inBox(p, id), id).toEqual([[b.cx + b.w / 2 - 11, corner(b) + (b.cy < 0 ? 16 : -16)]]);
     }
-    for (const id of ["tiss.kitchen", "tiss.growbays"]) {
+    for (const id of ["tiss.kitchen", "tiss.growbays", "tiss.lab"]) {
       const p = planOf(id), b = box(p, id);
       expect(inBox(p, id), id).toEqual([[b.cx + b.w / 2 - 11, corner(b)]]);
     }

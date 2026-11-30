@@ -1,55 +1,31 @@
 {
-  "commit": "cdbef43",
+  "commit": "ef33416",
   "newPlaces": [],
   "removedPlaces": [],
   "noBuilder": [],
   "rooms": {
-    "added": [
-      {
-        "place": "dolcoath",
-        "id": "dolcoath.lab"
-      },
-      {
-        "place": "tiss",
-        "id": "tiss.lab"
-      }
-    ],
+    "added": [],
     "removed": [],
     "renamed": []
   },
   "exits": {
-    "added": [
-      {
-        "place": "dolcoath",
-        "room": "dolcoath.casting-floor",
-        "dir": "east",
-        "to": "dolcoath.lab"
-      },
-      {
-        "place": "tiss",
-        "room": "tiss.inner-1030",
-        "dir": "north",
-        "to": "tiss.lab"
-      }
-    ],
+    "added": [],
     "removed": []
   },
   "unplaced": [],
   "orphans": [],
-  "droppedFlags": [
-    {
-      "name": "lab",
-      "places": [
-        "dolcoath",
-        "tiss"
-      ]
-    }
-  ],
+  "droppedFlags": [],
   "unknownFields": [
     {
-      "name": "hull.devices.cargo.stats.holdTank",
+      "name": "desk",
       "places": [
-        "tug"
+        "dolcoath"
+      ]
+    },
+    {
+      "name": "trades",
+      "places": [
+        "dolcoath"
       ]
     }
   ],
@@ -85,6 +61,7 @@
     "car.stops.*.press",
     "counter",
     "cover",
+    "desk",
     "drop.keywords",
     "drop.signs",
     "drop.wants",
@@ -133,6 +110,7 @@
     "sells",
     "shelter",
     "surface.site.height",
-    "surface.site.setting"
+    "surface.site.setting",
+    "trades"
   ]
 }
