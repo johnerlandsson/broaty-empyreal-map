@@ -22,6 +22,62 @@ body {
 
 .separator { background: #2b3646; }
 
+/* The floating cards' look, Mallard's own for its floating dock headers (docs/maps/reference/
+ * panel-chrome-options.png, option B, John's pick): 7px corners, a faint ring, a soft shadow. Dark
+ * whatever the theme, as the space and the plans under them are, and no backdrop blur, which would
+ * repaint with the starfield under it every frame. A status card (a countdown, a plotted course) is
+ * ringed in the plan's amber instead.
+ * Mallard hides a solo panel's header and reveals it from a 16px hint in the top-left corner, which
+ * takes the clicks there over a plugin's panel, so nothing that's clicked starts in it (--clear-hint). */
+:root {
+  --card-radius: 7px;
+  --card-bg: rgba(17, 22, 30, .9);
+  --card-fg: #dfe7f1;
+  --card-shadow: 0 2px 8px rgba(0, 0, 0, .35);
+  --card-ring: 0 0 0 1px rgba(223, 231, 241, .13), var(--card-shadow);
+  --card-amber: 0 0 0 1px rgba(255, 179, 71, .55), var(--card-shadow);
+  --clear-hint: 20px;
+}
+
+/* The zoom buttons (+, -, home, and the plan's ?), one card down a band's right edge (lib/svg.js). */
+.zoom {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--card-radius);
+  background: var(--card-bg);
+  box-shadow: var(--card-ring);
+}
+.zoom button, .view-btn {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--card-fg);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+.zoom button:hover { background: rgba(223, 231, 241, .1); }
+
+/* A view's button (the chart's, the lanes map's, the belt map's), each a card of its own in a row
+ * left of the zoom card; ringed brighter while its view is on. */
+.view-btn {
+  position: absolute;
+  top: 8px;
+  z-index: 5;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--card-radius);
+  background: var(--card-bg);
+  box-shadow: var(--card-ring);
+}
+.view-btn:hover { background: rgba(36, 44, 56, .92); }
+.view-btn.on { box-shadow: 0 0 0 1px rgba(223, 231, 241, .5), var(--card-shadow); }
+
 /* Your own ship in the top band (main.js), out in space: her model in front of the space scene,
  * framed in the band's lower middle as in docs/maps/reference/own-ship-band-mockup.html (option 2).
  * In z-order she is "3.5": over the scene's canvas (z 3, and she comes after it in the band, so
@@ -49,15 +105,15 @@ body {
   bottom: 8px;
   max-width: calc(100% - 16px);
   box-sizing: border-box;
-  padding: 2px 6px;
-  border-radius: 4px;
+  padding: 3px 9px;
+  border-radius: var(--card-radius);
   font-family: var(--font-family, "DejaVu Sans Mono", monospace);
   font-size: 11px;
   letter-spacing: .5px;
   line-height: 1.4;
-  color: var(--fg, #dfe7f1);
-  background: var(--bg, #04060c);
-  background: color-mix(in srgb, var(--bg, #04060c) 70%, transparent);
+  color: var(--card-fg);
+  background: var(--card-bg);
+  box-shadow: var(--card-ring);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -85,10 +141,9 @@ body {
   max-width: 100%;
   box-sizing: border-box;
   padding: 5px 8px 7px;
-  border-radius: 6px;
-  background: rgba(14, 19, 26, .92);
-  border: 1px solid rgba(255, 179, 71, .55);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, .65);
+  border-radius: var(--card-radius);
+  background: var(--card-bg);
+  box-shadow: var(--card-amber);
   font: 600 12px Inter, system-ui, sans-serif;
   color: #e3eaf2;
   pointer-events: none;
@@ -105,16 +160,15 @@ body {
  * rest, rimmed in amber as the action card is, with no bar: nothing's counting down. */
 .course-card {
   position: absolute;
-  left: 8px;
+  left: var(--clear-hint);
   top: 8px;
   z-index: 3;
-  max-width: calc(100% - 120px);
+  max-width: calc(100% - 100px);
   box-sizing: border-box;
   padding: 5px 8px 6px;
-  border-radius: 6px;
-  background: rgba(14, 19, 26, .92);
-  border: 1px solid rgba(255, 179, 71, .55);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, .65);
+  border-radius: var(--card-radius);
+  background: var(--card-bg);
+  box-shadow: var(--card-amber);
   font: 600 12px Inter, system-ui, sans-serif;
   color: #e3eaf2;
   pointer-events: none;
@@ -154,19 +208,18 @@ body {
  * card is, folded to a line or two; unfolded, it lists the lanes, scrolling past the band's height. */
 .lanes-card {
   position: absolute;
-  left: 8px;
+  left: var(--clear-hint);
   top: 8px;
   z-index: 3;
-  max-width: calc(100% - 120px);
+  max-width: calc(100% - 136px);
   max-height: calc(100% - 16px);
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
   padding: 5px 6px 6px 8px;
-  border-radius: 6px;
-  background: rgba(14, 19, 26, .92);
-  border: 1px solid #2b3646;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, .65);
+  border-radius: var(--card-radius);
+  background: var(--card-bg);
+  box-shadow: var(--card-ring);
   font: 400 11px Inter, system-ui, sans-serif;
   color: #e3eaf2;
 }
@@ -216,10 +269,9 @@ body {
   flex-direction: column;
   box-sizing: border-box;
   padding: 5px 6px 6px 8px;
-  border-radius: 6px;
-  background: rgba(14, 19, 26, .92);
-  border: 1px solid #2b3646;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, .65);
+  border-radius: var(--card-radius);
+  background: var(--card-bg);
+  box-shadow: var(--card-ring);
   font: 400 11px Inter, system-ui, sans-serif;
   color: #e3eaf2;
   cursor: default;
@@ -252,10 +304,9 @@ body {
   position: absolute;
   z-index: 3;
   box-sizing: border-box;
-  border-radius: 4px;
-  background: rgba(14, 19, 26, .92);
-  border: 1px solid #2b3646;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, .65);
+  border-radius: var(--card-radius);
+  background: var(--card-bg);
+  box-shadow: var(--card-ring);
   font: 400 12px Inter, system-ui, sans-serif;
   color: #e3eaf2;
   cursor: default;

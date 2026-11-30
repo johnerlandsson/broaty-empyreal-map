@@ -70,6 +70,20 @@ Two bands, split about 42 / 58 by a 1 px rule (`#2b3646`):
 Each band has zoom buttons (**+**, **−**, **⌂**) top right, wheel zoom and
 drag pan. **⌂** puts the view back where the map starts it.
 
+Everything that floats over the maps (the cards, the zoom buttons, a view's
+button, the info line) is a card in Mallard's own floating look
+(`--card-*` in `ui/map.css`; reference/panel-chrome-options.png, option
+B): 7 px corners, a faint ring and a soft shadow, dark whatever the theme,
+with no backdrop blur. The zoom buttons are one card; each view's button
+(chart, lanes, belt) is a card of its own in a row to its left, ringed
+brighter while its view is on. A card saying what's under way (a countdown,
+a plotted course) is ringed in amber instead.
+
+Mallard hides the header of a panel alone in its dock group and brings it
+back from a small hint in the panel's top-left corner, which takes clicks
+there. So nothing clickable starts in the top band's first 16 px: its
+top-left cards sit `--clear-hint` (20 px) in.
+
 What swaps in each band, and when, is decided in `ui/main.js` and
 `ui/lib/stations.js`. A new map type says in its doc which band it takes and
 when it shows.

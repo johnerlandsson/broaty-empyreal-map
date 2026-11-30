@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Panel chrome for Mallard's lived-in layout: options</title>
+<!-- The panel's own pictures are real renders of dev/preview.html in WebKit, with each option's CSS
+     injected (panel-chrome/shot.mjs, panel-chrome/cases.json). What's drawn over them here is Mallard's
+     (src/components/groupChrome.css): the corner hint shown while the pointer is over the panel, and
+     the group's header as it unfolds from it. -->
+<style>
+  body { margin: 0; padding: 20px 24px 28px; background: #15181d; color: #dfe7f1; font: 13px Inter, system-ui, sans-serif; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  p.lead { margin: 0 0 16px; color: #9aa7b7; max-width: 1560px; line-height: 1.45; }
+  .grid { display: grid; grid-template-columns: repeat(5, 380px); gap: 20px 18px; }
+  .head h2 { font-size: 15px; margin: 0 0 3px; }
+  .head p { margin: 0; color: #9aa7b7; font-size: 12px; line-height: 1.4; min-height: 68px; }
+  .cell { position: relative; width: 380px; height: 600px; border-radius: 4px; overflow: hidden; box-shadow: 0 0 0 1px #2a3038; }
+  .cell img { display: block; width: 380px; height: 600px; }
+  .cell.short { height: 260px; }
+  /* Mallard's corner hint: a 9px accent triangle in a 16px zone, top-left */
+  .hint { position: absolute; left: 0; top: 0; width: 9px; height: 9px; background: #4ade80; opacity: .85;
+          clip-path: polygon(0 0, 100% 0, 0 100%); border-top-left-radius: 3px; }
+  /* Mallard's header, revealed: a full-width floating card inset 6px */
+  .mhead { position: absolute; left: 6px; right: 6px; top: 6px; height: 33px; border-radius: 7px; background: #1e2127;
+           box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 6px 18px rgba(0,0,0,.45); display: flex; align-items: stretch; font-size: 12px; }
+  .mhead .tab { display: flex; align-items: center; gap: 8px; padding: 0 12px; background: #2a2e36; color: #e6e9ee; }
+  .mhead .tab i { font-style: normal; color: #8c95a3; }
+  .mhead .pin { margin-left: auto; display: flex; align-items: center; padding: 0 10px; color: #8c95a3; }
+  .tag { position: absolute; left: 8px; bottom: 8px; padding: 2px 6px; border-radius: 3px; background: #4ade80; color: #0b1a10; font: 600 10px Inter, sans-serif; }
+  .rowlabel { grid-column: 1 / -1; margin: 6px 0 -10px; color: #7d8a9a; font-size: 12px; letter-spacing: .5px; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<h1>The Map panel in Mallard's lived-in layout</h1>
+<p class="lead">Mallard now hides the title bar of a group with one panel. Hovering the panel shows a small green triangle in its top-left corner (drawn here on every panel); resting on it, or clicking it over a plugin like ours, unfolds the bar over the top of the panel for a moment (right-hand column). Every panel here is a real render of the plugin; only the chrome differs.</p>
+<div class="grid">
+  <div class="head"><h2>Now</h2><p>As the plugin draws today. The lanes key and the course card start 8 px in, under Mallard's triangle; the zoom buttons are a column of separate squares.</p></div>
+  <div class="head"><h2>A · Clear the corner</h2><p>Only the top band's top-left cards move 12 px right, out from under the triangle and its click zone. Nothing else changes.</p></div>
+  <div class="head"><h2>B · Mallard's cards</h2><p>A, and every card and button group takes Mallard's floating-card look: 7 px corners, a faint ring, a soft shadow. The zoom buttons are one card; the info line is a card too. Status cards keep their amber ring. Still dark whatever the theme; no blur.</p></div>
+  <div class="head"><h2>C · One toolbar row</h2><p>B, with the zoom buttons laid in a row along the top, beside the view button, like cowtography's zoom chip. Frees the column down the right of the plan.</p></div>
+  <div class="head"><h2>Mallard's header, revealed</h2><p>What covers the top of the panel while the bar is unfolded (shown over Now). It folds away 0.4 s after the pointer leaves it.</p></div>
+
+  <div class="rowlabel">The lanes map over T.I.S.S.'s plan</div>
+  <div class="cell"><img src="panel-chrome/lanes-now.png"><div class="hint"></div></div>
+  <div class="cell"><img src="panel-chrome/lanes-a.png"><div class="hint"></div></div>
+  <div class="cell"><img src="panel-chrome/lanes-b.png"><div class="hint"></div></div>
+  <div class="cell"><img src="panel-chrome/lanes-c.png"><div class="hint"></div></div>
+  <div class="cell"><img src="panel-chrome/lanes-now.png"><div class="mhead"><span class="tab">Map <i>✕</i></span><span class="pin">⚲</span></div></div>
+
+  <div class="rowlabel">A course on the system chart (top band)</div>
+  <div class="cell short"><img src="panel-chrome/course-now.png"><div class="hint"></div></div>
+  <div class="cell short"><img src="panel-chrome/course-a.png"><div class="hint"></div></div>
+  <div class="cell short"><img src="panel-chrome/course-b.png"><div class="hint"></div></div>
+  <div class="cell short"><img src="panel-chrome/course-c.png"><div class="hint"></div></div>
+  <div class="cell short"><img src="panel-chrome/course-now.png"><div class="mhead"><span class="tab">Map <i>✕</i></span><span class="pin">⚲</span></div></div>
+
+  <div class="rowlabel">Aboard, awaiting Control's clearance</div>
+  <div class="cell"><img src="panel-chrome/clear-now.png"><div class="hint"></div></div>
+  <div class="cell"><img src="panel-chrome/clear-a.png"><div class="hint"></div></div>
+  <div class="cell"><img src="panel-chrome/clear-b.png"><div class="hint"></div></div>
+  <div class="cell"><img src="panel-chrome/clear-c.png"><div class="hint"></div></div>
+  <div class="cell"><img src="panel-chrome/clear-now.png"><div class="mhead"><span class="tab">Map <i>✕</i></span><span class="pin">⚲</span></div></div>
+</div>
+</body>
+</html>

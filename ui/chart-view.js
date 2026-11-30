@@ -184,28 +184,14 @@ export class ChartView {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.title = "System chart";
-    Object.assign(btn.style, {
-      position: "absolute",
-      right: "36px",
-      top: "8px",
-      zIndex: "5",
-      display: "none",
-      width: "24px",
-      height: "24px",
-      borderRadius: "5px",
-      border: `1px solid ${ORBIT}`,
-      background: "var(--bg, #04060c)",
-      color: "var(--fg, #dfe7f1)",
-      cursor: "pointer",
-      padding: "0",
-    });
+    btn.className = "view-btn"; // its look is map.css's; the views' buttons sit in a row left of the zoom card
+    Object.assign(btn.style, { right: "44px", display: "none" });
     // drawn, not a ◎ glyph: a glyph sits wherever the font's metrics put it, off the button's middle
     const icon = el("svg", { viewBox: "0 0 16 16", width: 14, height: 14, fill: "none", stroke: "currentColor", "stroke-width": 1.3 }, btn);
     icon.style.display = "block";
     icon.style.margin = "auto";
     el("circle", { cx: 8, cy: 8, r: 6.5 }, icon);
     el("circle", { cx: 8, cy: 8, r: 3 }, icon);
-    btn.style.background = "color-mix(in srgb, var(--bg, #04060c) 70%, transparent)";
     btn.addEventListener("click", (e) => {
       e.stopPropagation();
       this.setOn(!this.on);
@@ -337,7 +323,7 @@ export class ChartView {
     on = !!on;
     if (on === this.on) return;
     this.on = on;
-    this.btn.style.borderColor = on ? "var(--fg-muted, #7d8a9a)" : ORBIT;
+    this.btn.classList.toggle("on", on);
     this.sync();
     if (on) this.home();
     else this.hideTip();

@@ -97,21 +97,8 @@ export class BeltView {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.title = "Where you are in the belt";
-    Object.assign(btn.style, {
-      position: "absolute",
-      right: "92px",
-      top: "8px",
-      zIndex: "5",
-      display: "none",
-      width: "24px",
-      height: "24px",
-      borderRadius: "5px",
-      border: `1px solid ${ORBIT}`,
-      background: "color-mix(in srgb, var(--bg, #04060c) 70%, transparent)",
-      color: "var(--fg, #dfe7f1)",
-      cursor: "pointer",
-      padding: "0",
-    });
+    btn.className = "view-btn"; // its look is map.css's; the views' buttons sit in a row left of the zoom card
+    Object.assign(btn.style, { right: "116px", display: "none" });
     // drawn, as the chart's ◎ is: the belt's dotted rim, its core, and her off to one side
     const icon = el("svg", { viewBox: "0 0 16 16", width: 14, height: 14, fill: "none", stroke: "currentColor", "stroke-width": 1.3 }, btn);
     icon.style.display = "block";
@@ -236,7 +223,7 @@ export class BeltView {
       this.vb = null;
       this.panned = false;
     }
-    this.btn.style.borderColor = on ? "var(--fg-muted, #7d8a9a)" : ORBIT;
+    this.btn.classList.toggle("on", on);
     this.sync();
     drawSoon(this);
   }

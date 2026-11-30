@@ -30,7 +30,6 @@ import { starFill } from "./lib/worlds.js";
 const HL = "#ffb347";
 const HL_STROKE = "#fff3df";
 const DIM = "#7d8a9a";
-const ORBIT = "#2b3646";
 const GLASS = "#cfe3ff";
 const BG = "#04060c";
 const NAME = "#c3ccd8";
@@ -145,27 +144,13 @@ export class LanesView {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.title = "Lanes";
-    Object.assign(btn.style, {
-      position: "absolute",
-      right: "64px",
-      top: "8px",
-      zIndex: "5",
-      display: "none",
-      width: "24px",
-      height: "24px",
-      borderRadius: "5px",
-      border: `1px solid ${ORBIT}`,
-      background: "var(--bg, #04060c)",
-      color: "var(--fg, #dfe7f1)",
-      cursor: "pointer",
-      padding: "0",
-    });
+    btn.className = "view-btn"; // its look is map.css's; the views' buttons sit in a row left of the zoom card
+    Object.assign(btn.style, { right: "80px", display: "none" });
     // drawn, not a ⋈ glyph, as the chart's ◎ is: a glyph sits wherever the font's metrics put it
     const icon = el("svg", { viewBox: "0 0 16 16", width: 14, height: 14, fill: "none", stroke: "currentColor", "stroke-width": 1.3, "stroke-linejoin": "round" }, btn);
     icon.style.display = "block";
     icon.style.margin = "auto";
     el("path", { d: "M2.5,3 V13 L13.5,3 V13 Z" }, icon);
-    btn.style.background = "color-mix(in srgb, var(--bg, #04060c) 70%, transparent)";
     btn.addEventListener("click", (e) => {
       e.stopPropagation();
       this.setOn(!this.on);
@@ -204,7 +189,7 @@ export class LanesView {
     on = !!on;
     if (on === this.on) return;
     this.on = on;
-    this.btn.style.borderColor = on ? "var(--fg-muted, #7d8a9a)" : ORBIT;
+    this.btn.classList.toggle("on", on);
     this.sync();
     drawSoon(this);
   }

@@ -209,25 +209,12 @@ export function attachPick(div, pick, attr = "data-room") {
 }
 
 /** + (zoom in), - (zoom out) and a reset button; onZoom(f) gets 1/1.5, 1.5 or 0 for reset. */
-/** A button in the zoom buttons' column `z`. */
+/** A button in the zoom buttons' card `z`; its look is map.css's `.zoom button`. */
 export function zoomButton(z, label, title, onClick) {
   const b = document.createElement("button");
   b.type = "button";
   b.textContent = label;
   b.title = title;
-  Object.assign(b.style, {
-    width: "24px",
-    height: "24px",
-    borderRadius: "5px",
-    border: "1px solid var(--fg-muted, #7d8a9a)",
-    background: "var(--bg, #04060c)", // solid fallback; the translucent form below needs color-mix
-    color: "var(--fg, #dfe7f1)",
-    fontSize: "14px",
-    lineHeight: "1",
-    cursor: "pointer",
-    padding: "0",
-  });
-  b.style.background = "color-mix(in srgb, var(--bg, #04060c) 70%, transparent)"; // ignored where unsupported
   b.addEventListener("click", (e) => {
     e.stopPropagation();
     onClick();
@@ -238,7 +225,8 @@ export function zoomButton(z, label, title, onClick) {
 export function zoomButtons(container, top, onZoom) {
   const z = document.createElement("div");
   z.className = "zoom";
-  Object.assign(z.style, { position: "absolute", right: "8px", top, display: "flex", flexDirection: "column", gap: "3px", zIndex: "2" });
+  // one card, in map.css's `.zoom`; only where it sits is set here
+  Object.assign(z.style, { position: "absolute", right: "8px", top, zIndex: "2" });
   [
     ["+", 1 / 1.5, "Zoom in"],
     ["−", 1.5, "Zoom out"],
