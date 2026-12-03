@@ -1,21 +1,13 @@
 {
-  "commit": "b0d90bb",
+  "commit": "662dfa0",
   "newPlaces": [],
   "removedPlaces": [],
   "noBuilder": [],
   "rooms": {
     "added": [
       {
-        "place": "dolcoath",
-        "id": "dolcoath.alloying-classroom"
-      },
-      {
-        "place": "dolcoath",
-        "id": "dolcoath.guild-hall"
-      },
-      {
-        "place": "dolcoath",
-        "id": "dolcoath.refining-classroom"
+        "place": "tiss",
+        "id": "tiss.chem-lab"
       }
     ],
     "removed": [],
@@ -24,10 +16,10 @@
   "exits": {
     "added": [
       {
-        "place": "dolcoath",
-        "room": "dolcoath.blast-hall",
-        "dir": "west",
-        "to": "dolcoath.guild-hall"
+        "place": "tiss",
+        "room": "tiss.refinery",
+        "dir": "north",
+        "to": "tiss.chem-lab"
       }
     ],
     "removed": []
@@ -35,14 +27,7 @@
   "unplaced": [],
   "orphans": [],
   "droppedFlags": [],
-  "unknownFields": [
-    {
-      "name": "classroom",
-      "places": [
-        "dolcoath"
-      ]
-    }
-  ],
+  "unknownFields": [],
   "knownDroppedFlags": [
     "bank",
     "barber",
