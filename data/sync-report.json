@@ -1,5 +1,5 @@
 {
-  "commit": "662dfa0",
+  "commit": "f6e9a02",
   "newPlaces": [],
   "removedPlaces": [],
   "noBuilder": [],
@@ -7,7 +7,7 @@
     "added": [
       {
         "place": "tiss",
-        "id": "tiss.chem-lab"
+        "id": "tiss.chem-classrooms"
       }
     ],
     "removed": [],
@@ -17,22 +17,30 @@
     "added": [
       {
         "place": "tiss",
-        "room": "tiss.refinery",
+        "room": "tiss.chem-lab",
         "dir": "north",
-        "to": "tiss.chem-lab"
+        "to": "tiss.chem-classrooms"
       }
     ],
     "removed": []
   },
   "unplaced": [],
   "orphans": [],
-  "droppedFlags": [],
+  "droppedFlags": [
+    {
+      "name": "cell",
+      "places": [
+        "tiss"
+      ]
+    }
+  ],
   "unknownFields": [],
   "knownDroppedFlags": [
     "bank",
     "barber",
     "broker",
     "bunkhouse",
+    "cell",
     "charger",
     "charts",
     "clinic",

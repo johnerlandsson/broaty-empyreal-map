@@ -63,11 +63,19 @@ describe("the hull's juts", () => {
     const inner = ringLayout(index, 2);
     const yard = box(inner, "tiss.scrapyard");
     const cradle = box(inner, "tiss.cradle-room");
-    expect(inner.juts).toHaveLength(1);
-    const [jut] = inner.juts;
-    expect(jut.cx).toBe(yard.cx);
+    const jut = inner.juts.find((j) => j.cx === yard.cx);
     expect(jut.side).toBe(-1);
     expect(jut.reach).toBeGreaterThan(-(cradle.cy - RH / 2));
+  });
+
+  it("juts it out round the Chemical Works too, past the Chemistry Classrooms, and nowhere else", () => {
+    const inner = ringLayout(index, 2);
+    const works = box(inner, "tiss.refinery");
+    const classrooms = box(inner, "tiss.chem-classrooms");
+    const jut = inner.juts.find((j) => j.cx === works.cx);
+    expect(jut.side).toBe(-1);
+    expect(jut.reach).toBeGreaterThan(-(classrooms.cy - RH / 2));
+    expect(inner.juts.map((j) => j.cx).sort((a, b) => a - b)).toEqual([box(inner, "tiss.scrapyard").cx, works.cx].sort((a, b) => a - b));
   });
 
   it("leaves a ring whose rooms fit inside the hull without any", () => {
