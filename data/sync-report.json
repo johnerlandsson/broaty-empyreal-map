@@ -1,5 +1,5 @@
 {
-  "commit": "f6e9a02",
+  "commit": "f039243",
   "newPlaces": [],
   "removedPlaces": [],
   "noBuilder": [],
@@ -7,7 +7,7 @@
     "added": [
       {
         "place": "tiss",
-        "id": "tiss.chem-classrooms"
+        "id": "tiss.chem-hall"
       }
     ],
     "removed": [],
@@ -17,23 +17,35 @@
     "added": [
       {
         "place": "tiss",
-        "room": "tiss.chem-lab",
+        "room": "tiss.inner-0130",
         "dir": "north",
-        "to": "tiss.chem-classrooms"
+        "to": "tiss.chem-hall"
+      },
+      {
+        "place": "tiss",
+        "room": "tiss.refinery",
+        "dir": "south",
+        "to": "tiss.chem-hall"
       }
     ],
-    "removed": []
+    "removed": [
+      {
+        "place": "tiss",
+        "room": "tiss.inner-0130",
+        "dir": "north",
+        "to": "tiss.refinery"
+      },
+      {
+        "place": "tiss",
+        "room": "tiss.refinery",
+        "dir": "south",
+        "to": "tiss.inner-0130"
+      }
+    ]
   },
   "unplaced": [],
   "orphans": [],
-  "droppedFlags": [
-    {
-      "name": "cell",
-      "places": [
-        "tiss"
-      ]
-    }
-  ],
+  "droppedFlags": [],
   "unknownFields": [],
   "knownDroppedFlags": [
     "bank",
